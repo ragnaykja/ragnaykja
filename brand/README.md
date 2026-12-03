@@ -17,3 +17,6 @@ from this repository, so a change here shows up on every package page.
 ```bash
 swift tools/build_brand.swift <avatar image> brand
 ```
+
+**After a change** to `avatar.png` or `paw.png`, raise the `?v=` number in `foundry-profile.html` (and on
+the package pages) – otherwise browsers keep showing the old picture.
