@@ -1,11 +1,11 @@
 # Brand
 
 Images and snippets for places outside GitHub that strip CSS, such as Foundry VTT package pages.
-Same look as the profile: moonlight blue `#8592ad` and the paw print of the trail.
+The paw print of the profile trail, in soft pink `#f9a8d4`.
 
 | File | Use |
 | --- | --- |
-| `avatar.png` | Round avatar with a moonlight ring, transparent background |
+| `avatar.png` | Round avatar with a soft pink ring, transparent background |
 | `paw.png` | Paw print from `tools/build_assets.py` |
 | `foundry-profile.html` | Author block for the end of a Foundry package description |
 

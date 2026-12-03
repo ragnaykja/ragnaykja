@@ -1,12 +1,12 @@
 // Builds the brand images used outside GitHub (e.g. Foundry VTT package pages),
-// where sites strip CSS: a round avatar with a moonlight ring and the trail's paw print.
+// where sites strip CSS: a round avatar with a soft pink ring and the trail's paw print.
 // Usage (macOS): swift tools/build_brand.swift <avatar image> brand
 import CoreGraphics
 import ImageIO
 import UniformTypeIdentifiers
 import Foundation
 
-let moon = CGColor(red: 0x85/255.0, green: 0x92/255.0, blue: 0xad/255.0, alpha: 1)   // #8592ad
+let pink = CGColor(red: 0xf9/255.0, green: 0xa8/255.0, blue: 0xd4/255.0, alpha: 1)   // #f9a8d4 soft pink
 let space = CGColorSpaceCreateDeviceRGB()
 func context(_ w: Int, _ h: Int) -> CGContext {
   CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: 0, space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
@@ -17,7 +17,7 @@ func save(_ ctx: CGContext, _ path: String) {
 }
 let out = CommandLine.arguments[2]
 
-// Round avatar: moonlight ring with a soft glow, transparent outside.
+// Round avatar: soft pink ring with a soft glow, transparent outside.
 do {
   let src = CGImageSourceCreateWithURL(URL(fileURLWithPath: CommandLine.arguments[1]) as CFURL, nil)!
   let img = CGImageSourceCreateImageAtIndex(src, 0, nil)!
@@ -25,8 +25,8 @@ do {
   let ctx = context(size, size)
   let c = CGFloat(size) / 2, outer = c - glow
   ctx.saveGState()
-  ctx.setShadow(offset: .zero, blur: glow, color: moon.copy(alpha: 0.9))
-  ctx.setFillColor(moon)
+  ctx.setShadow(offset: .zero, blur: glow, color: pink.copy(alpha: 0.9))
+  ctx.setFillColor(pink)
   ctx.fillEllipse(in: CGRect(x: c - outer, y: c - outer, width: outer * 2, height: outer * 2))
   ctx.restoreGState()
   let inner = outer - ring
@@ -68,6 +68,6 @@ do {
   let ctx = context(s, s)
   ctx.translateBy(x: 0, y: CGFloat(s)); ctx.scaleBy(x: 1, y: -1)        // SVG y-down
   ctx.translateBy(x: CGFloat(s) / 2, y: CGFloat(s) / 2); ctx.scaleBy(x: CGFloat(s) / 36, y: CGFloat(s) / 36)
-  ctx.setFillColor(moon); ctx.addPath(svgPath(PAW)); ctx.fillPath()
+  ctx.setFillColor(pink); ctx.addPath(svgPath(PAW)); ctx.fillPath()
   save(ctx, "\(out)/paw.png")
 }

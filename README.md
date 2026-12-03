@@ -26,6 +26,9 @@ and small modules that make game nights in Foundry VTT run a little smoother.
 **[PropSync](https://github.com/ragnaykja/propsync)** &nbsp;<sub>Obsidian plugin · TypeScript</sub><br>
 Keeps note properties in sync across a group – fills in what's missing, never overwrites what's there.
 
+**[Wayfinder's Atlas](https://github.com/ragnaykja/foundry-wayfinders-atlas)** &nbsp;<sub>Foundry VTT · JavaScript</sub><br>
+Region maps the party discovers as they travel – places, rumors and a cloud deck that drifts away along the way.
+
 **[Better Combat Cards](https://github.com/ragnaykja/foundry-better-combat-cards)** &nbsp;<sub>Foundry VTT · JavaScript</sub><br>
 Calmer, more readable combat chat cards, so the table can focus on the fight.
 
