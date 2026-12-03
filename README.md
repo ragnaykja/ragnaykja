@@ -15,21 +15,14 @@ and plugins that tidy up my notes in Obsidian.
 
 <img src="./assets/section-featured.svg" alt="01 – featured: the newest stop on the map" width="100%" />
 
-<p>
-<a href="https://github.com/ragnaykja/foundry-wayfinders-atlas"><img src="https://raw.githubusercontent.com/ragnaykja/foundry-wayfinders-atlas/main/docs/wolken-demo.gif" alt="Wayfinder's Atlas in action: brushing away the cloud fog, revealing hexes, GM vision" width="49%" /></a>
-<a href="https://github.com/ragnaykja/foundry-wayfinders-atlas"><img src="./assets/card-featured.svg" alt="Wayfinder's Atlas – Foundry VTT module: region maps the party discovers as they travel" width="49%" /></a>
-</p>
+<!-- one long card: GIF (left half) and card (right half) must stay on one line, without spaces between them -->
+<p><a href="https://github.com/ragnaykja/foundry-wayfinders-atlas"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atlas-demo-dark.gif"><img src="./assets/atlas-demo-light.gif" alt="Wayfinder's Atlas in action: brushing away the cloud fog, revealing hexes, GM vision" width="50%" /></picture></a><a href="https://github.com/ragnaykja/foundry-wayfinders-atlas"><img src="./assets/card-featured.svg" alt="Wayfinder's Atlas – Foundry VTT module: region maps the party discovers as they travel" width="50%" /></a></p>
 
 <img src="./assets/section-workshop.svg" alt="02 – the workshop: things I've built" width="100%" />
 
-<p>
-<a href="https://github.com/ragnaykja/foundry-better-combat-cards"><img src="./assets/card-foundry-better-combat-cards.svg" alt="Better Combat Cards – Foundry VTT: calmer, more readable combat chat cards" width="49%" /></a>
-<a href="https://github.com/ragnaykja/foundry-esay-weather"><img src="./assets/card-foundry-esay-weather.svg" alt="Easy Weather – Foundry VTT: weather for imaginary worlds" width="49%" /></a>
-</p>
-<p>
-<a href="https://github.com/ragnaykja/propsync"><img src="./assets/card-propsync.svg" alt="PropSync – Obsidian plugin: keeps note properties in sync across a group" width="49%" /></a>
-<a href="https://github.com/ragnaykja/foundry-hide-groupbars"><img src="./assets/card-foundry-hide-groupbars.svg" alt="Hide Group Bars – Foundry VTT: hide the bars you don't need" width="49%" /></a>
-</p>
+<!-- cards sit side by side without spaces between them; the gap is part of each image -->
+<p><a href="https://github.com/ragnaykja/foundry-better-combat-cards"><img src="./assets/card-foundry-better-combat-cards.svg" alt="Better Combat Cards – Foundry VTT: calmer, more readable combat chat cards" width="50%" /></a><a href="https://github.com/ragnaykja/foundry-esay-weather"><img src="./assets/card-foundry-esay-weather.svg" alt="Easy Weather – Foundry VTT: weather for imaginary worlds" width="50%" /></a></p>
+<p><a href="https://github.com/ragnaykja/propsync"><img src="./assets/card-propsync.svg" alt="PropSync – Obsidian plugin: keeps note properties in sync across a group" width="50%" /></a><a href="https://github.com/ragnaykja/foundry-hide-groupbars"><img src="./assets/card-foundry-hide-groupbars.svg" alt="Hide Group Bars – Foundry VTT: hide the bars you don't need" width="50%" /></a></p>
 
 <img src="./assets/section-tracks.svg" alt="03 – tracks: a year on the trail" width="100%" />
 

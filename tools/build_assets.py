@@ -301,7 +301,10 @@ def stat_row(x, y, info, size=13):
     return "".join(out)
 
 
-def card(p, info, name, W=600, H=260, featured=False):
+def card(p, info, name, W=600, H=260, featured=False, side=None):
+    """side="left"/"right": transparent gutter on the inner edge, so two cards placed
+    side by side (no space between the images) align with the full-width featured card."""
+    gutter = 8 if side else 0
     tid = "k"
     color = PLATFORM_COLORS.get(p["platform"], LAVENDER)
     seed = sum(map(ord, p["repo"]))
@@ -325,21 +328,39 @@ def card(p, info, name, W=600, H=260, featured=False):
             c, w = pill(tx, H - 132, f"#{t}", LAVENDER, size=12, fill_op=.08, text_fill=LAVENDER, pad=10, spacing=.3, upper=False)
             tags += c
             tx += w + 8
-    defs = (tile_defs(tid) + f'<clipPath id="kf"><rect width="{W}" height="{H}" rx="22"/></clipPath>')
+    if featured:
+        # right half of one long card: the GIF (assets/atlas-demo-*.gif) is the left half
+        r = 22
+        shape = f"M0 0 H{W - r} A{r} {r} 0 0 1 {W} {r} V{H - r} A{r} {r} 0 0 1 {W - r} {H} H0 Z"
+        edge = f"M0 .5 H{W - r} A{r - .5} {r - .5} 0 0 1 {W - .5} {r} V{H - r} A{r - .5} {r - .5} 0 0 1 {W - r} {H - .5} H0"
+        seam = (f'<linearGradient id="kseam" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/>'
+                f'<stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>')
+        clip, frame = f'<path d="{shape}"/>', f'<path d="{edge}" fill="none" stroke="{PINK}" stroke-opacity=".45"/>'
+        shadow = (f'<rect width="26" height="{H}" fill="url(#kseam)"/>'
+                  f'<rect width="2" height="{H}" fill="{PINK}" opacity=".55"/>')
+    else:
+        seam, shadow = "", ""
+        clip = f'<rect width="{W}" height="{H}" rx="22"/>'
+        frame = f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="22" fill="none" stroke="{PINK}" stroke-opacity=".3"/>'
+    defs = tile_defs(tid) + seam + f'<clipPath id="kf">{clip}</clipPath>'
     body = f'''<g clip-path="url(#kf)">
 <rect width="{W}" height="{H}" fill="url(#kbg)"/>
 <rect width="{W}" height="{H}" fill="url(#kglow)"/>
 {contours(seed, W - 40, 30, 8, 18, 20, 6, PINK, .1)}
 <use href="#paw" x="{W - 150}" y="{H - 150}" width="190" height="190" fill="{PINK}" opacity=".05" transform="rotate(-18 {W - 55} {H - 55})"/>
+{shadow}
 </g>
-<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="22" fill="none" stroke="{PINK}" stroke-opacity=".3"/>
+{frame}
 {"".join(chips)}
 <text x="34" y="{top - 14 if featured else top - 12}" class="display" font-size="{title_size}" letter-spacing="-1.2" fill="url(#ktitle)">{escape(p["title"])}</text>
 {blurb}
 {tags}
 {stat_row(36, H - 62, info)}
 <text x="{W - 34}" y="{H - 40}" text-anchor="end" class="sans" font-size="15" font-weight="600" fill="{PINK_HI}">view on GitHub →</text>'''
-    write(name, svg(W, H, body, defs, "", f'{p["title"]} – {p["platform"]}: {p["blurb"]}'))
+    if side:
+        dx = gutter if side == "right" else 0
+        body = f'<g transform="translate({dx} 0)">{body}</g>'
+    write(name, svg(W + gutter, H, body, defs, "", f'{p["title"]} – {p["platform"]}: {p["blurb"]}'))
 
 
 # ── field notes: a few numbers from the walk ───────────────────────
@@ -450,7 +471,7 @@ if __name__ == "__main__":
     section("03", "tracks", "a year on the trail", "section-tracks.svg", 3)
     feat = projects["featured"]
     card(feat, info(feat["repo"]), "card-featured.svg", W=600, H=402, featured=True)
-    for p in projects["workshop"]:
-        card(p, info(p["repo"]), f'card-{p["repo"]}.svg')
+    for i, p in enumerate(projects["workshop"]):
+        card(p, info(p["repo"]), f'card-{p["repo"]}.svg', side="left" if i % 2 == 0 else "right")
     fieldnotes(notes)
     footer()
