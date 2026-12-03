@@ -52,16 +52,19 @@ def contributions(user):
 
 
 def release_stats(user, repo_list):
-    """{repo: (release_count, package_downloads)}. Manifest files (module.json /
+    """{repo: (release_count, package_downloads, latest_tag)}. Manifest files (module.json /
     manifest.json) are skipped: Foundry and Obsidian fetch them on every update
     check, so only real packages (zip, main.js, …) are counted as downloads."""
     out = {}
     for r in repo_list:
         rels = json.loads(_get(f"https://api.github.com/repos/{user}/{r['name']}/releases?per_page=100", api=True))
+        published = [rel for rel in rels if not rel.get("draft")]
+        latest = max(published, key=lambda rel: rel.get("published_at") or "", default=None)
         out[r["name"]] = (len(rels), sum(a["download_count"] for rel in rels for a in rel.get("assets", [])
-                                         if not a["name"].lower().endswith(".json")))
+                                         if not a["name"].lower().endswith(".json")),
+                          latest["tag_name"] if latest else None)
     return out
 
 
 def downloads(user, repo_list):
-    return sum(d for _, d in release_stats(user, repo_list).values())
+    return sum(d for _, d, _ in release_stats(user, repo_list).values())

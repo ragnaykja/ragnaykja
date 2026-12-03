@@ -1,0 +1,36 @@
+{
+  "featured": {
+    "repo": "foundry-wayfinders-atlas",
+    "title": "Wayfinder's Atlas",
+    "platform": "Foundry VTT",
+    "blurb": "Turn a region map into a world to be discovered: places, rumors and routes, hidden under a cloud deck that drifts away as the party travels.",
+    "tags": ["cloud fog", "discovery", "hexcrawl"],
+    "media": "https://raw.githubusercontent.com/ragnaykja/foundry-wayfinders-atlas/main/docs/wolken-demo.gif"
+  },
+  "workshop": [
+    {
+      "repo": "foundry-better-combat-cards",
+      "title": "Better Combat Cards",
+      "platform": "Foundry VTT",
+      "blurb": "Calmer, more readable combat chat cards, so the table can focus on the fight."
+    },
+    {
+      "repo": "foundry-esay-weather",
+      "title": "Easy Weather",
+      "platform": "Foundry VTT",
+      "blurb": "Weather for imaginary worlds – because even a fantasy forecast deserves to be right."
+    },
+    {
+      "repo": "propsync",
+      "title": "PropSync",
+      "platform": "Obsidian",
+      "blurb": "Keeps note properties in sync across a group – fills in what's missing, never overwrites."
+    },
+    {
+      "repo": "foundry-hide-groupbars",
+      "title": "Hide Group Bars",
+      "platform": "Foundry VTT",
+      "blurb": "One small job: hide the bars you don't need."
+    }
+  ]
+}
