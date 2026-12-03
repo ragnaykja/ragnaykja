@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_assets import OUT, SAGE, TEAL, LAVENDER, SLATE, SERIF, SANS  # noqa: E402
+from build_assets import OUT, ACCENT, PINK, PINK_DEEP, VIOLET, SERIF, SANS  # noqa: E402
 from github_data import contributions  # noqa: E402
 
 USER = sys.argv[1] if len(sys.argv) > 1 else "ragnaykja"
@@ -33,11 +33,11 @@ def render(days):
         wk, wd = idx // 7, idx % 7
         x, y = left + wk * step, top + wd * step
         if level:
-            rects.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="5" '
+            rects.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="6" '
                          f'fill="url(#aur)" opacity="{alpha[level]}"><title>{n} contributions on {d:%b %-d, %Y}</title></rect>')
         else:
-            rects.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="5" '
-                         f'fill="{SLATE}" opacity=".13"/>')
+            rects.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="6" '
+                         f'fill="{ACCENT}" opacity=".13"/>')
         if d.day <= 7 and wd == 0 and d.month != last_month:
             months.append(f'<text x="{x:.1f}" y="{top - 12}" font-size="13">{d:%b}</text>')
             last_month = d.month
@@ -55,13 +55,13 @@ def render(days):
         if lv:
             legend.append(f'<rect x="{x:.1f}" y="{H - 27}" width="{cell * .8:.1f}" height="{cell * .8:.1f}" rx="4" fill="url(#aur)" opacity="{alpha[lv]}"/>')
         else:
-            legend.append(f'<rect x="{x:.1f}" y="{H - 27}" width="{cell * .8:.1f}" height="{cell * .8:.1f}" rx="4" fill="{SLATE}" opacity=".13"/>')
+            legend.append(f'<rect x="{x:.1f}" y="{H - 27}" width="{cell * .8:.1f}" height="{cell * .8:.1f}" rx="4" fill="{ACCENT}" opacity=".13"/>')
     legend.append(f'<text x="{legend_x + 40 + 5 * (cell * .8 + 4) + 4:.1f}" y="{H - 14}" font-size="12">busy</text>')
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{html.escape(caption)}">
 <defs><linearGradient id="aur" gradientUnits="userSpaceOnUse" x1="{left}" y1="0" x2="{W}" y2="0">
-<stop offset="0" stop-color="{SAGE}"/><stop offset=".5" stop-color="{TEAL}"/><stop offset="1" stop-color="{LAVENDER}"/></linearGradient></defs>
-<style>text{{font-family:{SANS};fill:{SLATE}}}.serif{{font-family:{SERIF}}}</style>
+<stop offset="0" stop-color="{VIOLET}"/><stop offset=".5" stop-color="{PINK}"/><stop offset="1" stop-color="{PINK_DEEP}"/></linearGradient></defs>
+<style>text{{font-family:{SANS};fill:{ACCENT}}}.serif{{font-family:{SERIF}}}</style>
 <g>{"".join(months)}</g>
 <g>{"".join(rects)}</g>
 <text x="{left}" y="{H - 14}" class="serif" font-size="16" font-style="italic">{html.escape(caption)}</text>
